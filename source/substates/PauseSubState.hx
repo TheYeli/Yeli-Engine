@@ -47,6 +47,7 @@ class PauseSubState extends MusicBeatSubstate
 			menuItemsOG.insert(5 + num, 'Toggle Botplay');
 		} else if(PlayState.instance.practiceMode && !PlayState.instance.startingSong)
 			menuItemsOG.insert(3, 'Skip Time');
+		if(!PlayState.chartingMode) menuItemsOG.insert(menuItemsOG.indexOf('Options'), 'Toggle Botplay'); // Yeli Engine
 		menuItems = menuItemsOG;
 
 		for (i in 0...Difficulty.list.length) {
@@ -303,6 +304,7 @@ class PauseSubState extends MusicBeatSubstate
 					PlayState.instance.botplayTxt.visible = PlayState.instance.cpuControlled;
 					PlayState.instance.botplayTxt.alpha = 1;
 					PlayState.instance.botplaySine = 0;
+					ClientPrefs.data.gameplaySettings.set('botplay', PlayState.instance.cpuControlled); // Yeli Engine: remember it
 				case 'Options':
 					PlayState.instance.paused = true; // For lua
 					PlayState.instance.vocals.volume = 0;

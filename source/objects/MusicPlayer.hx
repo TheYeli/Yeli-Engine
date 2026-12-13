@@ -254,7 +254,8 @@ class MusicPlayer extends FlxGroup
 		
 		holdPitchTime = 0;
 		instance.holdTime = 0;
-		playbackRate = 1;
+		playbackRate = playingMusic ? ClientPrefs.getGameplaySetting('songspeed') : 1;
+		if (FlxG.sound.music != null) setPlaybackRate();
 		updatePlaybackTxt();
 
 		if (playingMusic)
@@ -349,6 +350,7 @@ class MusicPlayer extends FlxGroup
 
 	function setPlaybackRate() 
 	{
+		if (playingMusic) ClientPrefs.data.gameplaySettings.set('songspeed', playbackRate);
 		FlxG.sound.music.pitch = playbackRate;
 		if (FreeplayState.vocals != null)
 			FreeplayState.vocals.pitch = playbackRate;
@@ -364,8 +366,8 @@ class MusicPlayer extends FlxGroup
 	function set_playbackRate(value:Float):Float 
 	{
 		var value = FlxMath.roundDecimal(value, 2);
-		if (value > 3) value = 3;
-		else if (value <= 0.25) value = 0.25;
+		if (value > 2) value = 2;
+		else if (value < 0.5) value = 0.5;
 		return playbackRate = value;
 	}
 }
